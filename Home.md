@@ -9,4 +9,4 @@ To tell wf-recorder to record audio, use -a
 ```
 wf-recorder -a
 ```
-Check pavucontrol recording tab for an entry while it is recording and choose the input. Optionally pass --audio=\<device\> where \<device\> is one output by `pacmd list-sources|grep "name:"`. Note that by default, either mic input or monitor of speakers can be used for input but not both. You can work around this by running `pactl load-module module-loopback` to load the loopback module, which outputs the mic to the default speaker output.
+Check pavucontrol recording tab for an entry while it is recording and choose the input. Optionally pass `--audio=<device>` where `<device>` is one output by `pacmd list-sources|grep "name:"`. Note that by default, either mic input or monitor of speakers can be used for input but not both. You can work around this by running `pactl load-module module-loopback` to load the loopback module, which outputs the mic to the default speaker output.
