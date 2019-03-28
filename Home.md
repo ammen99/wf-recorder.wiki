@@ -1,5 +1,5 @@
 ## Basics
-The purpose of wf-recorder is to create a video file from your desktop. To use it, install and run it with
+The purpose of wf-recorder is to create a video file by recording your desktop. To use it, install and run it with
 ```
 wf-recorder
 ```
