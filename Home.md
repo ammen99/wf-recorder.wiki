@@ -23,3 +23,30 @@ pactl load-module module-loopback sink=Combined source=alsa_output.pci-0000_00_1
 pactl load-module module-loopback sink=Combined source=alsa_input.pci-0000_00_1f.3.analog-stereo 
 ```
 Now use `Combined.monitor` as source for wf-recorder.
+
+# Using wf-recorder as camera
+
+You can use wf-recorder and [`v4l2loopback`](https://github.com/umlaeute/v4l2loopback) to display your monitor as a camera in Zoom & other applications.
+
+Basic setup:
+
+1. Install `v4l2loopback` kernel module as described in its repository, then load it with
+
+```
+sudo modprobe v4l2loopback exclusive_caps=1 card_label=WfRecorder
+```
+
+2. Launch `wf-recorder` with the following parameters:
+
+```
+wf-recorder --muxer=v4l2 --codec=rawvideo --file=/dev/video2 -x yuv420p
+```
+
+You may need to adjust the file name, for ex. set it to `/dev/video0` depending on how many cameras are already existing on your computer.
+
+3. Test the camera with `ffplay`, `cheese` or any webcam test in your browser.
+
+```
+ffplay /dev/video2
+```
+(Instructions based on https://github.com/ammen99/wf-recorder/pull/43)
