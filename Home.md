@@ -50,3 +50,11 @@ You may need to adjust the file name, for ex. set it to `/dev/video0` depending 
 ffplay /dev/video2
 ```
 (Instructions based on https://github.com/ammen99/wf-recorder/pull/43)
+
+## Native webcam
+
+Use the following command to show /dev/video0 in a native window with gst-launch-1.0 ([gstreamer]). Note that glimagesink must be available.
+```
+gst-launch-1.0 -v v4l2src device=/dev/video0 ! glimagesink
+```
+[gstreamer]: https://gitlab.freedesktop.org/gstreamer
