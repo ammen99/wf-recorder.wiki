@@ -24,7 +24,7 @@ pactl load-module module-loopback sink=Combined source=alsa_input.pci-0000_00_1f
 ```
 Now use `Combined.monitor` as source for wf-recorder.
 
-# Using wf-recorder as camera
+## Using wf-recorder as camera
 
 You can use wf-recorder and [`v4l2loopback`](https://github.com/umlaeute/v4l2loopback) to display your monitor as a camera in Zoom & other applications.
 
