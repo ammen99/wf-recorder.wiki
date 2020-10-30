@@ -9,7 +9,7 @@ To tell wf-recorder to record audio, use -a
 ```
 wf-recorder -a
 ```
-Check pavucontrol recording tab for an entry while it is recording and choose the input. Optionally pass `--audio=<device>` where `<device>` is one output by `pacmd list-sources | grep "name:"`.
+Check pavucontrol recording tab for an entry while it is recording and choose the input. Optionally pass `--audio=<device>` where `<device>` is one output by `pactl list sources | grep Name`.
 
 ## Recording both mic input and application sounds
 
