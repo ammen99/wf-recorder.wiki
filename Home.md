@@ -15,7 +15,7 @@ Check pavucontrol recording tab for an entry while it is recording and choose th
 
 Note that by default, either mic input or monitor of speakers can be used for input but not both. You can work around this by running `pactl load-module module-loopback` to load the loopback module, which outputs the mic to the default speaker output, however it might not work very well depending on your exact setup.
 
-A better, but more complicated way: Run `pacmd list-sources | grep "name:"` and note the names of all the sources that you want to capture. Now, create a virtual sink, then using the loopback module make each of the sources output to this sink, and finally capture the sink's monitor with wf-recorder (replace the `alsa_*` are the names of the sources to capture) 
+A better, but more complicated way: Run `pactl list sources | grep Name` and note the names of all the sources that you want to capture. Now, create a virtual sink, then using the loopback module make each of the sources output to this sink, and finally capture the sink's monitor with wf-recorder (replace the `alsa_*` are the names of the sources to capture) 
 
 ```
 pactl load-module module-null-sink sink_name=Combined
