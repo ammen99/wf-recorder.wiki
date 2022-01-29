@@ -44,6 +44,12 @@ wf-recorder --muxer=v4l2 --codec=rawvideo --file=/dev/video2 -x yuv420p
 
 You may need to adjust the file name, for ex. set it to `/dev/video0` depending on how many cameras are already existing on your computer.
 
+NOTE: The intel driver does rgb0 to yuv420 conversion implicitly while gallium drivers like radeon and nouveau do not. Depending on the case, it might be useful to do the conversion on the gpu by using vaapi with the following command:
+
+```
+wf-recorder -f /dev/video2 --muxer=v4l2 -d /dev/dri/renderD128 --codec=h264_vaapi --pixel-format=yuv420p
+```
+
 3. Test the camera with `ffplay`, `cheese` or any webcam test in your browser.
 
 ```
