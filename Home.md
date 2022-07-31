@@ -4,12 +4,19 @@ The purpose of wf-recorder is to create a video file by recording your desktop. 
 wf-recorder
 ```
 It will output some text and begin recording. Use Ctrl+C to stop recording. The video file will be stored as recording.mp4 in the current working directory.
+
 ## Audio
 To tell wf-recorder to record audio, use -a
 ```
 wf-recorder -a
 ```
 Check pavucontrol recording tab for an entry while it is recording and choose the input. Optionally pass `--audio=<device>` where `<device>` is one output by `pactl list sources | grep Name`.
+
+## Hardware acceleration
+```
+wf-recorder -c h264_vaapi -d /dev/dri/renderD128 -f out.mp4
+```
+Optionally change the encoder codec to one found with `ffmpeg -encoders|grep vaapi`, provided `vainfo` shows the driver supports it.
 
 ## Recording both mic input and application sounds
 
