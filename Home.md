@@ -71,3 +71,28 @@ Use the following command to show /dev/video0 in a native window with gst-launch
 gst-launch-1.0 -v v4l2src device=/dev/video0 ! glimagesink
 ```
 [gstreamer]: https://gitlab.freedesktop.org/gstreamer
+
+## Streaming rtmp
+
+- Install nginx rtmp module and wf-recorder
+- Configure nginx rtmp and start nginx.
+- Run wf-recorder with the command: `wf-recorder -f rtmp://127.0.0.1/feed/wayfire`
+- Test: `ffplay rtmp://127.0.0.1/feed/wayfire`
+
+TIP: Make sure the application directive name matches the URL. For example, if you have 'application `live` { ... }', then you must also use rtmp://127.0.0.1/`live`/your_stream_path.
+
+Example nginx rtmp config:
+
+```
+rtmp {
+        server {
+                listen 1935;
+                chunk_size 4096;
+
+                application feed {
+                        live on;
+                        record off;
+                }
+        }
+}
+```
