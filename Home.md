@@ -79,7 +79,7 @@ gst-launch-1.0 -v v4l2src device=/dev/video0 ! glimagesink
 - Run wf-recorder with the command: `wf-recorder -f rtmp://127.0.0.1/feed/wayfire`
 - Test: `ffplay rtmp://127.0.0.1/feed/wayfire`
 
-TIP: Make sure the application directive name matches the URL. For example, if you have 'application `live` { ... }', then you must also use rtmp://127.0.0.1/`live`/your_stream_path.
+TIP: Make sure the application directive name matches the URL. For example, if you have 'application `live` { ... }', then you must also use rtmp://127.0.0.1/`live`/your_stream_path. Optionally add `-a` for audio and `-c h264_vaapi` to shift resource usage from cpu to gpu.
 
 Example nginx rtmp config:
 
