@@ -104,4 +104,4 @@ Like RTMP, RTSP requires a server to handle multiple clients; libav does not pro
 wf-recorder -o DP-2 -y -c h264_vaapi -m rawvideo -r 75 -f /dev/stdout | ./test-launch '( fdsrc fd=0 ! decodebin ! videoconvert ! video/x-raw,format=I420,width=1920,height=1080 ! x264enc tune="zerolatency" byte-stream=true ! rtph264pay name=pay0 pt=96 autoaudiosrc ! audioconvert ! avenc_aac ! rtpmp4apay name=pay1 pt=97 )'
 ```
 
-The notable thing here is the `-r 75` option which denotes the framerate and the `width=1920,height=1080` which is the resolution. The `./test-launch` program must be compiled from the [gst-rtsp-server repository](https://github.com/GStreamer/gst-rtsp-server/blob/master/examples/test-launch.c).
+The notable thing here is the `-r 75` option which denotes the framerate and the `width=1920,height=1080` which is the resolution. The `./test-launch` program must be compiled from the [gst-rtsp-server repository](https://github.com/GStreamer/gst-rtsp-server/blob/master/examples/test-launch.c). Then play the stream. The default port can be found in the source. `mpv rtsp://127.0.0.1:8554/test`
