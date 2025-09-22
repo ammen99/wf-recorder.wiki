@@ -79,7 +79,7 @@ gst-launch-1.0 -v v4l2src device=/dev/video0 ! glimagesink
 - Run wf-recorder with the command: `wf-recorder -f rtmp://127.0.0.1/feed/wayfire`
 - Test: `ffplay rtmp://127.0.0.1/feed/wayfire`
 
-TIP: Make sure the application directive name matches the URL. For example, if you have 'application `live` { ... }', then you must also use rtmp://127.0.0.1/`live`/your_stream_path. Optionally add `-a` for audio and `-c h264_vaapi` to shift resource usage from cpu to gpu.
+TIP: Make sure the application directive name matches the URL. For example, if you have 'application `live` { ... }', then you must also use rtmp://127.0.0.1/`live`/your_stream_path. Optionally add `-a` for audio and `-c h264_vaapi` to offload resource usage from cpu to gpu.
 
 Example nginx rtmp config:
 
@@ -104,4 +104,4 @@ Like RTMP, RTSP requires a server to handle multiple clients; libav does not pro
 wf-recorder -a -R 48000 -o DP-2 -y -c h264_vaapi -m rawvideo -D -r 15 -f /dev/stdout | ./test-launch '( fdsrc fd=0 ! decodebin ! videoconvert ! video/x-raw,format=I420,width=1920,height=1080 ! x264enc tune="zerolatency" byte-stream=true ! rtph264pay name=pay0 pt=96 autoaudiosrc ! audioconvert ! avenc_aac ! rtpmp4gpay name=pay1 pt=97 )'
 ```
 
-The notable thing here is the `-r 15` option which denotes the video framerate, `-R 48000` is the audio sample rate and the `width=1920,height=1080` which is the resolution. The `./test-launch` program is included with [gst-rtsp-server](https://github.com/GStreamer/gst-rtsp-server/blob/master/examples/test-launch.c) repository. Then play the stream. The default port can be found in the source. `mpv rtsp://127.0.0.1:8554/test`
+The notable thing here is the `-r 15` option which denotes the video framerate, `-R 48000` is the audio sample rate and the `width=1920,height=1080` which is the resolution. The `./test-launch` program is included with [gst-rtsp-server](https://gitlab.freedesktop.org/gstreamer/gstreamer/-/blob/main/subprojects/gst-rtsp-server/examples/test-launch.c) repository. Then play the stream. The default port can be found in the source. `mpv rtsp://127.0.0.1:8554/test`
